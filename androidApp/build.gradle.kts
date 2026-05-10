@@ -40,6 +40,10 @@ android {
 
 dependencies {
     implementation(projects.shared)
+    implementation(projects.features.home)
+    implementation(projects.features.detail)
+    implementation(projects.ui.theme)
+    implementation(projects.ui.common)
     
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
@@ -50,6 +54,8 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.coil.compose)
     
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.android)

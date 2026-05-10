@@ -1,4 +1,4 @@
-package com.medioka.pokemon.common
+package com.medioka.pokemon.ui.common
 
 import com.medioka.pokemon.core.model.Resource
 

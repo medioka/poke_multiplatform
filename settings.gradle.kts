@@ -2,6 +2,7 @@ rootProject.name = "PokemonMultiPlatform"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google {
             mavenContent {
@@ -30,3 +31,7 @@ dependencyResolutionManagement {
 
 include(":androidApp")
 include(":shared")
+include(":features:home")
+include(":features:detail")
+include(":ui:theme")
+include(":ui:common")

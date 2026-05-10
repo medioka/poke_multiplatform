@@ -1,9 +1,9 @@
-package com.medioka.pokemon.home
+package com.medioka.pokemon.features.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.medioka.pokemon.common.UiState
-import com.medioka.pokemon.common.toUiState
+import com.medioka.pokemon.ui.common.UiState
+import com.medioka.pokemon.ui.common.toUiState
 import com.medioka.pokemon.features.pokedex.domain.model.Pokemon
 import com.medioka.pokemon.features.pokedex.domain.usecase.GetPokemonsUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,6 +19,8 @@ class HomeViewModel(
     val uiState = _uiState.asStateFlow()
 
     fun getPokemons() {
+        if (uiState.value is UiState.Success) return
+
         viewModelScope.launch {
             _uiState.update { UiState.Loading }
             val result = getPokemonsUseCase(limit = 100, offset = 0)
