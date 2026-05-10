@@ -15,7 +15,6 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
 
             extensions.configure<LibraryExtension> {
                 configureKotlinAndroid(this)
-                defaultConfig.targetSdk = libs().findVersion("android-targetSdk").get().toString().toInt()
             }
         }
     }

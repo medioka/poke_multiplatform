@@ -30,8 +30,11 @@ dependencyResolutionManagement {
 }
 
 include(":androidApp")
-include(":shared")
-include(":features:home")
-include(":features:detail")
-include(":ui:theme")
-include(":ui:common")
+include(":app:di")
+include(":features:home:api")
+include(":features:home:impl")
+include(":features:detail:api")
+include(":features:detail:impl")
+include(":core:ui")
+include(":core:network")
+include(":core:common")

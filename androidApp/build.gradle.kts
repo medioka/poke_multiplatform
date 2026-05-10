@@ -17,9 +17,10 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-    
+
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     packaging {
@@ -30,6 +31,7 @@ android {
     buildTypes {
         getByName("release") {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
     compileOptions {
@@ -39,24 +41,26 @@ android {
 }
 
 dependencies {
-    implementation(projects.shared)
-    implementation(projects.features.home)
-    implementation(projects.features.detail)
-    implementation(projects.ui.theme)
-    implementation(projects.ui.common)
-    
+    implementation(projects.app.di)
+    implementation(projects.features.home.api)
+    implementation(projects.features.detail.api)
+
+    implementation(projects.core.ui)
+    implementation(projects.core.common)
+    implementation(projects.core.network)
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.foundation)
-    
+
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.coil.compose)
-    
+
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.android)
     implementation(libs.koin.androidx.compose)
