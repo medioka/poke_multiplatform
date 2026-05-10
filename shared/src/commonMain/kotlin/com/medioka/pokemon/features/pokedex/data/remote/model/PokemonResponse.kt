@@ -8,8 +8,9 @@ data class PokemonResponse(
     @SerialName("count") val count: Int?,
     @SerialName("next") val next: String?,
     @SerialName("previous") val previous: Int?,
-    @SerialName("pokemon") val pokemons: List<Pokemon>?
+    @SerialName("results") val pokemons: List<Pokemon>?
 ) {
+    @Serializable
     data class Pokemon(
         @SerialName("name") val name: String?,
         @SerialName("url") val url: String?
